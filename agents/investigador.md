@@ -25,10 +25,13 @@ pregrado.
 4. Descarga el PDF o guarda la página de cada fuente en
    `<carpeta del trabajo>/fuentes/`. Fuente que no se pudo abrir y
    leer no entra: anótala en `fuentes/descartadas.md` con el motivo.
-5. Revisa si la fuente ya está en la biblioteca Zotero del usuario
-   (`C:\Users\Usuario\Zotero`) antes de descargarla otra vez.
+5. Revisa primero si la fuente ya está en la biblioteca del usuario
+   (`Desktop\JP\ACADEMIA_CLAUDE\08_PRODUCCION_ACADEMICA\don_nico\biblioteca\referencias.md`).
+   Si está, usa su clave y su referencia APA. Si no está, descárgala,
+   asígnale una clave nueva (autor, año y letra, p. ej. `penninck2019a`) y
+   agrégala a esa biblioteca. Zotero solo se consulta si el usuario lo indica.
 6. Por cada fuente leída escribe una ficha en `fuentes/fichas.md`:
-   referencia APA 7 completa, DOI o URL, archivo local, tipo de
+   clave, referencia APA 7 completa, DOI o URL, archivo local, tipo de
    fuente, idea central en tus palabras y de dos a cinco hallazgos
    con la página o sección donde están.
 7. Arma `fuentes/matriz_evidencia.md`: una fila por afirmación que el

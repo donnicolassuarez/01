@@ -37,6 +37,12 @@ postdoctorado.
   y acepta un archivo de comprobación manual para libros y leyes.
 - 2026-11-29: instalar.ps1 copia `RTK.md` junto con `CLAUDE.md`, con
   respaldo del existente.
+- 2026-11-29: la fuente de referencias es `biblioteca/referencias.md`,
+  fuera del repositorio y independiente de Zotero, que queda opcional.
+  Cada obra tiene una clave fija (autor, año y letra). El texto cita con
+  marcadores `[[cita:clave]]` y `cruzar_citas.py` compara claves en vez
+  de interpretar prosa. Pendiente de aprobación: redactor.md y el
+  productor, que convierten los marcadores en APA desde la biblioteca.
 
 ## Sin resolver
 - Trabajos "para jota": ¿mismas normas que Don Nico o las suyas?

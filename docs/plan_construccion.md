@@ -12,13 +12,17 @@ se marca. Los scripts van en
       versión de acceso abierto y la guarda en `fuentes/`.
 - [ ] 3. `extraer_texto.py`: PDF a texto con número de página
       (PyMuPDF), un `.txt` por fuente, para buscar pasajes.
-- [ ] 4. `zotero_apa.py`: lee la biblioteca Zotero local (copia de
-      solo lectura del sqlite) y emite referencias en APA 7.
+- [ ] 4. Biblioteca propia `biblioteca/referencias.md` (fuera del
+      repositorio, porque el repositorio es público). La plantilla está en
+      `plantillas/referencias.md`. `zotero_apa.py` queda opcional: importa
+      desde Zotero solo si el usuario lo decide.
 
 ## Capa 2 — controles que no dependen del modelo
 - [x] `verificar_referencias.py`: existencia en Crossref y OpenAlex.
-- [ ] 5. `cruzar_citas.py`: toda cita del texto está en referencias y
-      toda referencia está citada; autor y año coinciden.
+- [ ] 5. `cruzar_citas.py`: compara las claves de los marcadores
+      `[[cita:clave]]` del texto con `biblioteca/referencias.md`. Cada clave
+      citada debe existir en la biblioteca y tener ficha leída en
+      `fuentes/fichas.md` del trabajo. No interpreta prosa.
 - [ ] 6. `similitud_fuentes.py`: detecta frases del texto casi
       idénticas a las de los PDF de `fuentes/`.
 - [ ] 7. `construir_docx.py`: constructor único con el formato del
