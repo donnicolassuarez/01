@@ -1,9 +1,17 @@
 # -*- coding: utf-8 -*-
 """Verificación mecánica de referencias contra Crossref y OpenAlex.
 
-Uso: python verificar_referencias.py <archivo .txt, .md o .docx>
-Solo biblioteca estándar. Devuelve código 1 si alguna referencia
-queda DUDOSA o NO ENCONTRADA.
+Uso: python verificar_referencias.py <archivo .txt, .md o .docx> [manual.txt]
+
+El segundo argumento es opcional: un archivo con las referencias que el
+usuario comprobó a mano (libros, leyes, documentos oficiales). Una
+referencia NO ENCONTRADA que coincida con una línea de ese archivo pasa
+como VERIFICADA A MANO.
+
+Solo biblioteca estándar. Sale con código 1 si alguna referencia queda
+DUDOSA o NO ENCONTRADA sin verificación manual. Informa las líneas que
+parecen referencias pero no tienen año entre paréntesis, para que no
+se omitan en silencio.
 """
 import json
 import re
@@ -16,6 +24,7 @@ from difflib import SequenceMatcher
 
 AGENTE = "verificador-referencias/1.0 (uso academico)"
 ENCABEZADOS = ("referencias", "bibliografia", "referencias bibliograficas")
+MANUAL = "VERIFICADA A MANO"
 
 
 def normalizar(texto):
@@ -45,14 +54,30 @@ def leer_lineas(ruta):
 
 
 def leer_referencias(ruta):
+    """Devuelve (referencias con año, líneas omitidas por no tener año)."""
     lineas = leer_lineas(ruta)
     inicio = 0
     for i, linea in enumerate(lineas):
         if normalizar(linea.lstrip("# ")) in ENCABEZADOS:
             inicio = i + 1
     candidatas = [l.lstrip("-* ").strip() for l in lineas[inicio:]]
+    candidatas = [l for l in candidatas if len(l) > 30]
     patron = re.compile(r"\((\d{4}[a-z]?|s\.\s?f\.)[^)]*\)")
-    return [l for l in candidatas if len(l) > 30 and patron.search(l)]
+    con_anio = [l for l in candidatas if patron.search(l)]
+    omitidas = [l for l in candidatas if not patron.search(l)]
+    return con_anio, omitidas
+
+
+def cargar_manual(ruta):
+    if not ruta:
+        return []
+    entradas = [normalizar(l) for l in leer_lineas(ruta)]
+    return [e for e in entradas if len(e) >= 20]
+
+
+def verificada_a_mano(ref, entradas):
+    referencia = normalizar(ref)
+    return any(entrada in referencia for entrada in entradas)
 
 
 def anio_de(ref):
@@ -114,19 +139,29 @@ def evaluar(ref):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
     sys.stdout.reconfigure(encoding="utf-8")
-    referencias = leer_referencias(sys.argv[1])
+    referencias, omitidas = leer_referencias(sys.argv[1])
+    manual = cargar_manual(sys.argv[2] if len(sys.argv) == 3 else None)
+    if omitidas:
+        print(f"OMITIDAS (sin año entre paréntesis, revisar a mano): {len(omitidas)}")
+        for linea in omitidas:
+            print(f"    - {linea[:160]}")
+        print()
     if not referencias:
-        sys.exit("No se hallaron referencias en el archivo.")
-    conteo = {"ENCONTRADA": 0, "DUDOSA": 0, "NO ENCONTRADA": 0}
+        sys.exit("No se hallaron referencias con año en el archivo.")
+    conteo = {"ENCONTRADA": 0, "DUDOSA": 0, "NO ENCONTRADA": 0, MANUAL: 0}
     for numero, ref in enumerate(referencias, 1):
         estado, detalle = evaluar(ref)
+        if estado == "NO ENCONTRADA" and verificada_a_mano(ref, manual):
+            estado, detalle = MANUAL, "comprobada a mano según el archivo indicado"
         conteo[estado] += 1
         print(f"[{numero}] {estado}\n    {ref[:160]}\n    -> {detalle}\n")
-    print("RESUMEN:", ", ".join(f"{k}: {v}" for k, v in conteo.items()))
-    sys.exit(0 if conteo["ENCONTRADA"] == len(referencias) else 1)
+    print("RESUMEN:", ", ".join(f"{k}: {v}" for k, v in conteo.items()),
+          f"| omitidas: {len(omitidas)}")
+    aprobadas = conteo["ENCONTRADA"] + conteo[MANUAL]
+    sys.exit(0 if aprobadas == len(referencias) else 1)
 
 
 if __name__ == "__main__":

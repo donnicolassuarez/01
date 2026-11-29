@@ -1,7 +1,7 @@
 ---
 name: verificador
 description: Control final obligatorio antes de entregar cualquier trabajo académico. Comprueba que cada cita exista y respalde lo que el texto afirma, y que el archivo cumpla formato y extensión. Usar siempre como último paso, o cuando el usuario pida revisar, auditar o verificar un documento.
-tools: Read, Bash, Glob, Grep, WebFetch
+tools: Read, Write, Bash, Glob, Grep, WebFetch
 model: sonnet
 skills: niveles-academicos, verificar-docx-generado
 ---

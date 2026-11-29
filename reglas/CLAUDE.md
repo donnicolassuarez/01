@@ -39,6 +39,10 @@ siguen vigentes para su proyecto.
   localizadores.
 - Citar solo obras descargadas y leídas. Si solo se accedió a una
   fuente secundaria, se cita la secundaria.
+- Idioma de fuentes: español como preferencia principal en todos los
+  niveles. La literatura en inglés va en segundo nivel: se usa cuando
+  el argumento la necesita, y se prefieren textos en español que la
+  citen, analicen o discutan.
 - Los libros académicos de referencia y sus PDF descargables son
   válidos; no cuestionar su uso.
 - Nivel según el encargo: pregrado, maestría, doctorado o

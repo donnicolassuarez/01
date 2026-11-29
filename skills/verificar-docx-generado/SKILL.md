@@ -1,84 +1,98 @@
 ---
 name: verificar-docx-generado
-description: Usar SIEMPRE antes de entregar cualquier archivo .docx generado o editado con docx (npm) o manipulación directa de XML. Verifica saltos de página forzados y espaciado de títulos/subtítulos en el XML real antes de decir que algo está corregido.
+description: Usar SIEMPRE antes de entregar cualquier .docx generado con python-docx (formato por defecto de este repositorio) o con la librería docx de npm. Mide el archivo final real: estilos de título, saltos de página, formato del cuerpo, integridad del zip y páginas renderizadas.
 ---
 
 # Verificar .docx antes de entregar
 
 ## Por qué existe esta skill
 
-El 26/07/2026 se pidió, en la misma sesión, eliminar un espacio de más
-entre títulos/capítulos **cinco veces**. Cada vez se "arregló" editando
-el script generador (`build_monografia.js`) y regenerando UN archivo,
-pero:
+El código que genera un documento no es el documento. Un `.docx` es un
+artefacto propio: puede haberse generado antes de una corrección, o el
+script puede hacer algo distinto de lo que se cree. Por eso se mide el
+archivo final, nunca el script ni la memoria de lo que se hizo.
 
-1. Nunca se verificó el XML resultante línea por línea antes de decir
-   "listo, corregido".
-2. Cuando el usuario señaló el mismo archivo de una versión anterior
-   (`v2`), se asumió que ya tenía la corrección por haberla aplicado
-   al script en general — pero ese `.docx` específico se había
-   generado ANTES del fix y nunca se regeneró. El espaciado viejo
-   seguía grabado en cada párrafo de título de ESE archivo.
-3. Resultado: cinco rondas de frustración por no verificar el
-   artefacto final, solo el código que lo genera.
+## Regla
 
-**Regla:** el código fuente que genera el documento no es el
-documento. Cada `.docx` es un artefacto propio que hay que verificar
-por separado, siempre.
+No declarar "listo" ni entregar un `.docx` sin correr los controles de
+esta skill sobre ese archivo y mostrar los valores medidos. Si algo no
+se puede medir, decirlo con la causa.
 
-## Checklist obligatorio antes de decir "está corregido" o entregar un .docx
+## Controles con python-docx (formato por defecto)
 
-Ejecutar esto sobre el archivo `.docx` REAL que se va a entregar (no
-sobre el script, no de memoria):
+Ejecutar sobre el archivo final, con `RUTA` apuntando a él:
+
+```python
+import zipfile
+from docx import Document
+
+RUTA = "ARCHIVO.docx"
+doc = Document(RUTA)
+
+# 1. Títulos con estilo real (Heading 1/2/3 o Título 1/2/3), no texto en negrita
+titulos = [p for p in doc.paragraphs
+           if p.style.name.lower().startswith(("heading", "título", "titulo"))]
+print("títulos con estilo real:", len(titulos))
+print("niveles usados:", sorted({p.style.name for p in titulos}))
+
+# 2. Saltos de página: cada uno debe tener motivo (portada, índice, sección)
+xml = zipfile.ZipFile(RUTA).read("word/document.xml").decode("utf-8")
+print("saltos de página en el XML:", xml.count('w:type="page"'))
+
+# 3. Cuerpo: fuente, tamaño e interlineado de los párrafos que no son títulos
+no_titulos = [p for p in doc.paragraphs if p not in titulos and p.text.strip()]
+print("tamaños de fuente en el cuerpo:",
+      {r.font.size.pt if r.font.size else None
+       for p in no_titulos for r in p.runs})
+print("interlineados en el cuerpo:",
+      {p.paragraph_format.line_spacing for p in no_titulos})
+print("alineaciones en el cuerpo:",
+      {p.alignment for p in no_titulos})
+
+# 4. Integridad del zip
+print("zip ok:", zipfile.ZipFile(RUTA).testzip() is None)
+```
+
+Criterios de aprobación (los del trabajo, no los de este repositorio):
+- Todos los títulos usan estilos de título reales y un solo esquema de espaciado.
+- Cada salto de página tiene un motivo estructural.
+- Tamaños, interlineado y alineación coinciden con el formato pedido (por defecto UAP: Calibri 11, interlineado 1,15, justificado).
+- El zip está íntegro.
+
+## Controles con la librería docx de npm (solo si el archivo se generó con npm)
 
 ```bash
 python -c "
-import zipfile, re, html
+import zipfile, re
 z = zipfile.ZipFile('ARCHIVO.docx')
 x = z.read('word/document.xml').decode('utf-8')
-
-# 1. Saltos de página: contar y decidir si cada uno tiene justificación
 print('saltos de pagina:', x.count('<w:br w:type=\"page\"/>'))
-
-# 2. Espaciado de TODOS los títulos/subtítulos (Heading1/Heading2),
-#    no asumir que un fix aplicado antes sigue vigente en este archivo
-h1 = re.findall(r'<w:pStyle w:val=\"[^\"]+\"/><w:keepNext/><w:spacing w:before=\"(\d+)\" w:after=\"(\d+)\"/>', x)
-print('valores de espaciado antes/despues encontrados (deben ser uniformes):', set(h1))
-
-# 3. Integridad del zip
 print('zip ok:', z.testzip() is None)
 "
 ```
 
-Si `set(h1)` muestra **más de un valor distinto**, o un valor que no es
-el acordado con el usuario, el archivo NO está corregido, sin importar
-qué diga el script fuente.
+Revisar a mano los espaciados de los títulos en el XML, porque el patrón
+depende del generador.
 
-## Regla para saltos de página forzados
+## Medir páginas renderizadas (obligatorio para la extensión)
 
-- Cada `<w:br w:type="page"/>` deja espacio en blanco al final de la
-  página anterior si el contenido no llena la hoja exactamente.
-- Antes de forzar un salto de página, preguntarse: ¿esto es
-  estructuralmente necesario (portada sola, índice separado) o es
-  solo costumbre de "cada capítulo en página nueva"? Si es lo segundo
-  y el usuario se queja de espacios en blanco, eliminarlo.
-- Los saltos de página pueden estar **escondidos dentro de un párrafo
-  de texto** (ej. pegados al final del run de un pie de foto), no solo
-  como párrafo propio. Buscar `<w:br w:type="page"/>` en todo el XML,
-  no solo en párrafos vacíos.
+LibreOffice no está en el PATH en el equipo del usuario. Invocarlo por
+ruta completa:
 
-## Regla general (aplica más allá de docx)
+```python
+import subprocess, tempfile, fitz  # PyMuPDF
+SOFFICE = r"C:\Program Files\LibreOffice\program\soffice.exe"
+TMP = tempfile.mkdtemp()
+subprocess.run([SOFFICE, "--headless", "--convert-to", "pdf", "--outdir", TMP, RUTA],
+               check=True)
+pdf = TMP + "/" + RUTA.rsplit("/", 1)[-1].replace(".docx", ".pdf")
+print("páginas:", fitz.open(pdf).page_count)
+```
 
-Cuando el usuario señala un archivo específico y dice "este archivo
-tiene el problema", **no asumir que una corrección hecha en otra
-versión/generación ya se propagó ahí**. Verificar ESE archivo
-puntual con una herramienta (grep, unzip+grep, script de lectura),
-nunca por inferencia de "ya lo arreglé antes en el código".
+El total de páginas pedido incluye portada y referencias.
 
-## Antes de decir "listo" al usuario
+## Antes de decir "listo"
 
-No declarar un fix terminado hasta correr el checklist de arriba
-sobre el archivo final y mostrar (al menos internamente) que los
-valores son los esperados. Si no se puede verificar (ej. no hay forma
-de generar PDF de vista previa), decirlo explícitamente en vez de dar
-por buena la corrección.
+Informar en el chat: ruta del archivo, valores medidos de cada control,
+número de páginas renderizadas y cualquier control que no se pudo
+ejecutar, con su causa.

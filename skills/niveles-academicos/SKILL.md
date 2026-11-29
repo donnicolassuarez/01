@@ -9,6 +9,17 @@ El nivel lo fija el encargo. Si no se indica, es pregrado de 2.º año.
 El nivel describe a quien firma el trabajo: no se sube para "mejorar"
 un trabajo de pregrado ni se baja para ahorrar esfuerzo.
 
+## Idioma de las fuentes (todos los niveles)
+- El español es la preferencia principal: obras en español, autores
+  latinoamericanos y estudios regionales.
+- La literatura en inglés se usa como segundo nivel, cuando el
+  argumento la necesita. Preferir textos en español que la citen,
+  analicen o discutan, y citar la obra original solo si también se
+  pudo leer.
+- Si solo se accedió a la obra original en inglés, se cita la
+  secundaria en español que la comenta o, si no existe, se informa el
+  vacío en `fuentes/descartadas.md`.
+
 ## Perfiles
 
 ### Pregrado
@@ -25,8 +36,9 @@ un trabajo de pregrado ni se baja para ahorrar esfuerzo.
 
 ### Maestría
 - **Propósito:** aplicar teoría y método a un problema delimitado.
-- **Fuentes:** 25 a 50, con mayoría de artículos arbitrados y
-  literatura en inglés cuando el tema lo requiera.
+- **Fuentes:** 25 a 50, con mayoría de artículos arbitrados en
+  español. Incluye literatura en inglés cuando el argumento lo exige,
+  siguiendo el orden de preferencia de la sección de idioma.
 - **Teoría:** marco teórico articulado, con las categorías que luego
   se usan en el análisis.
 - **Método:** diseño justificado (enfoque, técnica, fuentes o

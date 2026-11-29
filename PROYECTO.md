@@ -26,6 +26,17 @@ postdoctorado.
   indica. Revisor obligatorio de maestría hacia arriba.
 - 2026-11-10: este repositorio es la fuente; se instala con
   `instalar.ps1`. La construcción sigue en Claude Code.
+- 2026-11-29: idioma de fuentes: español como preferencia principal en
+  todos los niveles; inglés en segundo nivel, con textos en español que
+  lo citen o discutan.
+- 2026-11-29: skill de verificación de .docx reescrita para python-docx
+  (formato por defecto), con medición de páginas renderizadas.
+- 2026-11-29: verificador y revisor reciben `Write` para escribir sus
+  informes obligatorios.
+- 2026-11-29: verificar_referencias.py informa las referencias omitidas
+  y acepta un archivo de comprobación manual para libros y leyes.
+- 2026-11-29: instalar.ps1 copia `RTK.md` junto con `CLAUDE.md`, con
+  respaldo del existente.
 
 ## Sin resolver
 - Trabajos "para jota": ¿mismas normas que Don Nico o las suyas?

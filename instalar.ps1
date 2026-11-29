@@ -13,6 +13,11 @@ if (Test-Path $reglas) { Copy-Item $reglas "$reglas.$marca.bak" }
 Copy-Item (Join-Path $origen "agents\*.md") (Join-Path $destino "agents") -Force
 Copy-Item (Join-Path $origen "skills\*") (Join-Path $destino "skills") -Recurse -Force
 Copy-Item (Join-Path $origen "reglas\CLAUDE.md") $reglas -Force
+# CLAUDE.md importa @RTK.md; sin este archivo la importación falla.
+# Se respalda el RTK.md existente, porque lo pudo instalar la herramienta RTK.
+$rtk = Join-Path $destino "RTK.md"
+if (Test-Path $rtk) { Copy-Item $rtk "$rtk.$marca.bak" }
+Copy-Item (Join-Path $origen "reglas\RTK.md") $rtk -Force
 
 Write-Output "Instalado en $destino"
 Get-ChildItem (Join-Path $destino "agents") -Filter *.md | ForEach-Object { "  agente: " + $_.BaseName }
