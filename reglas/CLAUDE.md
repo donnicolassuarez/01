@@ -35,8 +35,11 @@ siguen vigentes para su proyecto.
   script que lo genera.
 
 ## 4. Fuentes y citas
-- APA 7. Citas simples, sin página ni párrafo. Referencias sin
-  localizadores.
+- Edición APA: la que pida cada encargo, APA 6 o APA 7. Sin pedido
+  explícito, se pregunta antes de empezar. Citas parafraseadas con
+  página opcional; citas textuales con página en ambas ediciones.
+  Los detalles de cada edición están en los skills apa-6-normas y
+  apa-7-normas.
 - Citar solo obras descargadas y leídas. Si solo se accedió a una
   fuente secundaria, se cita la secundaria.
 - Idioma de fuentes: español como preferencia principal en todos los
@@ -54,10 +57,13 @@ siguen vigentes para su proyecto.
 ## 5. Documentos
 - Formato por defecto: DOCX. PDF solo si lo pido. Idioma: español,
   con tildes y puntuación revisadas. Año en curso: 2026.
-- Formato UAP: Calibri 11, interlineado 1,15, texto justificado con
-  sangría de primera línea, títulos alineados a la izquierda.
-- Ensayos y monografías: portada como hoja en blanco; encabezados
-  Introducción, Desarrollo y Conclusiones solos, a la izquierda.
+- Formato del documento: el que indique el encargo. Sin indicación,
+  el de la edición APA pedida (portada, encabezado, tipografía,
+  interlineado y márgenes).
+- Portada: la define el formato institucional de la UAP, que aún no
+  está definido. Hasta entonces, preguntar antes de generarla.
+- Introducción, Desarrollo y Conclusiones: títulos de nivel 1 de la
+  edición APA pedida (centrados, en negrita).
 - Extensión: el número de páginas pedido es el total. Medirlo sobre
   el PDF renderizado, en tamaño carta. No entregar bajo el mínimo.
 - Generar el docx por código (Python), con estilos Título 1/2/3

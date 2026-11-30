@@ -27,12 +27,13 @@ pregrado.
    leer no entra: anótala en `fuentes/descartadas.md` con el motivo.
 5. Revisa primero si la fuente ya está en la biblioteca del usuario
    (`Desktop\JP\ACADEMIA_CLAUDE\08_PRODUCCION_ACADEMICA\don_nico\biblioteca\referencias.md`).
-   Si está, usa su clave y su referencia APA. Si no está, descárgala,
+   Si está, usa su clave y sus datos completos. Si no está, descárgala,
    asígnale una clave nueva (autor, año y letra, p. ej. `penninck2019a`) y
    agrégala a esa biblioteca. Zotero solo se consulta si el usuario lo indica.
 6. Por cada fuente leída escribe una ficha en `fuentes/fichas.md`:
-   clave, referencia APA 7 completa, DOI o URL, archivo local, tipo de
-   fuente, idea central en tus palabras y de dos a cinco hallazgos
+   clave, los datos de la referencia según los campos de
+   `plantillas/referencias.md`, archivo local, tipo de fuente, idea
+   central en tus palabras y de dos a cinco hallazgos
    con la página o sección donde están.
 7. Arma `fuentes/matriz_evidencia.md`: una fila por afirmación que el
    trabajo necesitará sostener, con la ficha y el pasaje que la

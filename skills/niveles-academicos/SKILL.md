@@ -68,7 +68,7 @@ un trabajo de pregrado ni se baja para ahorrar esfuerzo.
   frente a los trabajos más cercanos.
 - **Aporte:** qué cambia en el debate después de este trabajo.
 - **Formato:** el de la revista o convocatoria de destino, que
-  manda sobre el formato UAP.
+  manda sobre el formato del documento y la edición APA (6 o 7).
 - **Revisión:** revisor obligatorio, dos vueltas si hay cambios
   mayores.
 

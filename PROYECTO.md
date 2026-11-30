@@ -43,9 +43,17 @@ postdoctorado.
   marcadores `[[cita:clave]]` y `cruzar_citas.py` compara claves en vez
   de interpretar prosa. Pendiente de aprobación: redactor.md y el
   productor, que convierten los marcadores en APA desde la biblioteca.
+- 2026-11-30: se elimina el "formato UAP" (Calibri 11, interlineado 1,15)
+  del repositorio: no era una norma oficial. La edición APA es la que
+  pida cada encargo, APA 6 o APA 7, y el formato del documento sale de
+  los skills apa-6-normas y apa-7-normas. Sin pedido explícito, se
+  pregunta. La biblioteca guarda datos de la fuente, no una referencia
+  formateada, para que ambas ediciones salgan de la misma ficha.
 
 ## Sin resolver
 - Trabajos "para jota": ¿mismas normas que Don Nico o las suyas?
 - Modelo por defecto en `settings.json` sigue en Haiku.
 - Retiro del ecosistema de Jota, plugins y skills duplicadas: después
   de la primera prueba real.
+- Portada: formato institucional de la UAP, pendiente de definir. Es lo
+  único que no sigue APA 6 ni APA 7.

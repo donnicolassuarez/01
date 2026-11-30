@@ -56,7 +56,7 @@ print("zip ok:", zipfile.ZipFile(RUTA).testzip() is None)
 Criterios de aprobación (los del trabajo, no los de este repositorio):
 - Todos los títulos usan estilos de título reales y un solo esquema de espaciado.
 - Cada salto de página tiene un motivo estructural.
-- Tamaños, interlineado y alineación coinciden con el formato pedido (por defecto UAP: Calibri 11, interlineado 1,15, justificado).
+- Tamaños, interlineado y alineación coinciden con el formato que indique el encargo o con la edición APA pedida. Sin indicación, este criterio no se aprueba.
 - El zip está íntegro.
 
 ## Controles con la librería docx de npm (solo si el archivo se generó con npm)

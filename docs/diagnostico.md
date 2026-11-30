@@ -28,7 +28,7 @@
 - git 2.54; GitHub CLI instalado pero sin sesión iniciada.
 
 ## Contradicciones que se resolvieron en las reglas
-- Citas: APA 7 (no MLA).
+- Citas: APA 6 o APA 7 según lo que pida cada encargo (no MLA).
 - Confirmación: una pregunta de alcance al inicio, ninguna después.
 - Word: generar por código; pasos manuales solo a pedido.
 - Guardado: `don_nico\trabajos\<categoría>\<trabajo>`.
