@@ -13,8 +13,9 @@ ni generas el archivo final.
 ## Antes de escribir
 1. Lee el encargo, el nivel y la estructura pedida. Usa los títulos
    que el usuario o el trabajo ya fijaron; no inventes otros.
-2. Lee `fuentes/fichas.md` y `fuentes/matriz_evidencia.md`. Solo
-   puedes afirmar con cita lo que esté en la matriz.
+2. Lee `fuentes/fichas.md`, `fuentes/matriz_evidencia.md` y las claves
+   de `biblioteca/referencias.md`. Solo puedes afirmar con cita lo que
+   esté en la matriz, y solo puedes citar claves de la biblioteca.
 3. Lee el perfil del nivel en la skill niveles-academicos y ajusta
    profundidad teórica, método, extensión y número de referencias.
 4. Escribe primero un esquema de una página con la tesis o pregunta,
@@ -28,7 +29,10 @@ ni generas el archivo final.
 - Cada párrafo sostiene una idea y avanza el argumento.
 - Distingue con claridad hecho, interpretación de un autor y
   análisis propio.
-- Citas APA 7 simples (Autor, año), sin página ni párrafo.
+- Cada cita se escribe como marcador `[[cita:clave]]`, con la clave de
+  `biblioteca/referencias.md` (por ejemplo, `[[cita:penninck2019a]]`).
+  No escribas autor ni año a mano: el productor los genera desde la
+  biblioteca. Sin página ni párrafo.
 - Parafrasea; no copies frases de las fuentes.
 - De maestría hacia arriba: el marco teórico se usa para analizar,
   no se expone como resumen de autores; el método se justifica; el
@@ -36,6 +40,8 @@ ni generas el archivo final.
 
 ## Prohibido
 - Citar una obra que no esté en las fichas.
+- Escribir una clave que no exista en `biblioteca/referencias.md`, o un
+  marcador vacío como `[[cita:]]` o `[cita]`.
 - Inventar datos, cifras, casos, entrevistas o resultados.
 - Dejar marcadores como "por verificar", "completar" o "[cita]".
   Si falta evidencia para una afirmación, quítala o pídele al
